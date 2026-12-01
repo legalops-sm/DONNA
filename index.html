@@ -4,205 +4,479 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DONNA - Open Legal Search Tool</title>
-    
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+    <!-- 3번 시안용 울트라 씬 아키텍처럴 서체 (Montserrat ExtraLight + Noto Sans KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script src="donna_db.js"></script>
-    
+
     <style>
-        /* 🌤️ 클린 에어로 라이트 테마 */
         * { box-sizing: border-box; }
+
+        /* 🌲 딥 에메랄드 배경 (격자무늬 완전 제거) */
         body {
-            background: radial-gradient(circle at 50% 20%, #FFFFFF 0%, #EAF4FC 55%, #D4E8FA 100%);
-            color: #0F172A; font-family: 'Pretendard', 'Malgun Gothic', -apple-system, sans-serif;
-            margin: 0; padding: 20px; min-height: 100vh;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: radial-gradient(ellipse at 50% 18%, #0A3A2D 0%, #042119 52%, #02110D 100%);
+            color: #F3EAD3;
+            font-family: 'Montserrat', 'Noto Sans KR', 'Pretendard', sans-serif;
+            margin: 0;
+            padding: 28px 20px 36px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             overflow-x: hidden;
         }
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #93C5FD; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(229, 199, 107, 0.35); border-radius: 10px; }
 
-        /* 🎬 인트로 스플래시 */
+        /* 🎬 Emerald & Gold 시네마틱 인트로 */
         #intro-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, #FFFFFF 0%, #E0F2FE 100%);
-            z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column;
-            animation: introZoomOut 5.2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at center, #083327 0%, #02110D 100%);
+            z-index: 9999;
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+            animation: introZoomOut 5.0s cubic-bezier(0.8, 0, 0.2, 1) forwards;
         }
         .motion-ring {
-            position: absolute; width: 160px; height: 160px; border-radius: 50%;
-            border: 2px solid transparent; border-top: 3px solid #0284C7; border-bottom: 3px solid #38BDF8;
-            box-shadow: 0 0 25px rgba(2, 132, 199, 0.25), inset 0 0 25px rgba(56, 189, 248, 0.25);
-            animation: spinRing 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards; opacity: 0;
+            position: absolute; width: 170px; height: 170px; border-radius: 50%;
+            border: 1px solid transparent;
+            border-top: 1.5px solid #F3E5AB;
+            border-bottom: 1.5px solid #34D399;
+            box-shadow: 0 0 28px rgba(229, 199, 107, 0.22), inset 0 0 20px rgba(52, 211, 153, 0.15);
+            animation: spinRing 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            opacity: 0;
         }
-        .intro-text-container { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
-        .intro-welcome { font-size: 1.5rem; color: #64748B; letter-spacing: 2px; font-weight: 400; opacity: 0; animation: textFadeUp 0.8s ease forwards 0.8s; }
+        .intro-text-container { display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 2; }
+        .intro-welcome {
+            font-size: 1.15rem; color: rgba(243, 229, 171, 0.65); letter-spacing: 0.22em; font-weight: 200;
+            opacity: 0; animation: textFadeUp 0.8s ease forwards 0.7s;
+        }
         .intro-logo {
-            font-size: 5rem; color: transparent; background: linear-gradient(90deg, #0F172A, #0284C7, #0EA5E9);
-            -webkit-background-clip: text; font-weight: 900; animation: logoFocus 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards 1s;
-            opacity: 0; letter-spacing: 30px; filter: blur(10px);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 5rem; font-weight: 200;
+            color: transparent;
+            background: linear-gradient(180deg, #FFF8DC 0%, #E5C76B 60%, #B8933A 100%);
+            -webkit-background-clip: text;
+            animation: logoFocus 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards 0.9s;
+            opacity: 0; letter-spacing: 0.45em; padding-left: 0.45em; filter: blur(10px);
         }
-        .intro-desc { font-size: 1.2rem; letter-spacing: 6px; font-weight: 600; text-transform: uppercase; opacity: 0; animation: textFadeUp 0.8s ease forwards 1.6s; color: #0369A1; }
-        .intro-tagline { font-size: 1.25rem; color: #0284C7; letter-spacing: 5px; font-weight: 700; text-transform: uppercase; margin-top: 15px; opacity: 0; animation: elegantPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 2.4s; }
+        .intro-desc {
+            font-size: 0.95rem; letter-spacing: 0.35em; padding-left: 0.35em; font-weight: 300;
+            text-transform: uppercase; color: #DFC784;
+            opacity: 0; animation: textFadeUp 0.8s ease forwards 1.5s;
+        }
+        .intro-tagline {
+            font-size: 1rem; color: #F5E6B3; letter-spacing: 0.32em; padding-left: 0.32em;
+            font-weight: 300; text-transform: uppercase; margin-top: 10px; opacity: 0;
+            animation: elegantPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 2.2s;
+        }
 
         @keyframes spinRing { 0% { transform: rotate(0deg) scale(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: rotate(1080deg) scale(3); opacity: 0; } }
-        @keyframes logoFocus { 0% { opacity: 0; letter-spacing: 40px; filter: blur(20px); transform: scale(1.2); } 100% { opacity: 1; letter-spacing: 12px; filter: blur(0px); transform: scale(1); } }
-        @keyframes textFadeUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-        @keyframes elegantPop { 0% { opacity: 0; transform: scale(0.8) translateY(15px); } 100% { opacity: 1; transform: scale(1) translateY(0); text-shadow: 0 4px 15px rgba(2, 132, 199, 0.25); } }
-        @keyframes introZoomOut { 0% { transform: scale(1); opacity: 1; visibility: visible; } 90% { transform: scale(1); opacity: 1; visibility: visible; filter: blur(0); } 100% { transform: scale(2.2); opacity: 0; visibility: hidden; filter: blur(10px); display: none; } }
+        @keyframes logoFocus { 0% { opacity: 0; letter-spacing: 0.65em; filter: blur(18px); transform: scale(1.12); } 100% { opacity: 1; letter-spacing: 0.26em; padding-left: 0.26em; filter: blur(0px); transform: scale(1); } }
+        @keyframes textFadeUp { 0% { opacity: 0; transform: translateY(16px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes elegantPop { 0% { opacity: 0; transform: scale(0.85) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0); text-shadow: 0 0 18px rgba(243, 229, 171, 0.45); } }
+        @keyframes introZoomOut { 0% { transform: scale(1); opacity: 1; visibility: visible; } 88% { transform: scale(1); opacity: 1; visibility: visible; filter: blur(0); } 100% { transform: scale(1.8); opacity: 0; visibility: hidden; filter: blur(8px); display: none; } }
 
-        /* 🖥️ 통합 메인 대시보드 */
+        /* 🖥️ 메인 레이아웃 */
         .dashboard-wrapper {
-            width: 100%; max-width: 1320px;
-            background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 32px;
-            padding: 40px 40px 35px 40px;
-            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(14, 165, 233, 0.1);
-            display: flex; flex-direction: column; align-items: center; position: relative;
+            width: 100%;
+            max-width: 1260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
         }
 
+        /* ✨ 3번 시안: Ultra-Thin Architectural 타이틀 */
         .brand-header { text-align: center; margin-bottom: 24px; }
         h1 {
-            font-size: 3.6rem; margin: 0 0 8px 0; letter-spacing: 10px;
-            color: transparent; background: linear-gradient(135deg, #0F172A 0%, #0369A1 60%, #0EA5E9 100%);
-            -webkit-background-clip: text; font-weight: 900;
-            text-shadow: 0 8px 25px rgba(2, 132, 199, 0.12);
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 5.5vw, 4.4rem);
+            font-weight: 200;
+            margin: 0 0 10px 0;
+            letter-spacing: 0.24em;
+            padding-left: 0.24em;
+            color: transparent;
+            background: linear-gradient(180deg, #FFF9E2 0%, #E8CA72 58%, #C49E42 100%);
+            -webkit-background-clip: text;
+            filter: drop-shadow(0 0 22px rgba(232, 202, 114, 0.28));
+            line-height: 1.1;
         }
-        .brand-subtitle { font-size: 0.95rem; color: #475569; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; }
-        .brand-subtitle span { color: #0284C7; font-weight: 800; }
+        .brand-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 300;
+            color: #DFC888;
+            letter-spacing: 0.22em;
+            padding-left: 0.22em;
+            text-transform: uppercase;
+        }
+        .brand-subtitle span {
+            color: #FFF4CC;
+            font-weight: 400;
+        }
 
-        /* 🔍 검색창 */
+        /* 🔍 중앙 검색창 + 돋보기(🔍) 골드 버튼 */
         .search-container {
-            width: 100%; max-width: 760px; display: flex; position: relative;
-            border-radius: 20px; background: #FFFFFF; border: 2px solid rgba(14, 165, 233, 0.3);
-            box-shadow: 0 12px 35px rgba(2, 132, 199, 0.1); transition: 0.3s; z-index: 200; margin-bottom: 30px;
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            border-radius: 16px;
+            padding: 6px 6px 6px 8px;
+            background: rgba(6, 40, 31, 0.62);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(229, 199, 107, 0.48);
+            box-shadow: 0 12px 38px rgba(0, 0, 0, 0.38), 0 0 22px rgba(229, 199, 107, 0.08);
+            transition: all 0.3s ease;
+            z-index: 300;
+            margin-bottom: 26px;
         }
-        .search-container:focus-within { box-shadow: 0 15px 40px rgba(2, 132, 199, 0.22); border-color: #0284C7; transform: translateY(-2px); }
+        .search-container:focus-within {
+            border-color: #F3E5AB;
+            background: rgba(8, 48, 37, 0.8);
+            box-shadow: 0 14px 42px rgba(0, 0, 0, 0.45), 0 0 26px rgba(229, 199, 107, 0.22);
+        }
         .input-wrapper { flex: 1; position: relative; display: flex; }
         .search-box {
-            flex: 1; padding: 20px 30px; font-size: 1.15rem; border: none;
-            background: transparent; color: #0F172A; outline: none;
-            border-radius: 20px 0 0 20px; letter-spacing: 0.5px;
+            flex: 1;
+            padding: 13px 20px;
+            font-size: 1.02rem;
+            font-weight: 300;
+            font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+            border: none;
+            background: transparent;
+            color: #FDF8E7;
+            outline: none;
+            letter-spacing: 0.02em;
         }
-        .search-box::placeholder { color: #94A3B8; }
+        .search-box::placeholder { color: rgba(232, 214, 165, 0.55); }
+
+        /* 🔎 텍스트 제거, 돋보기 이모지만 배치한 골드 버튼 */
         .search-btn {
-            padding: 0 42px; font-size: 1.1rem; border: none; border-radius: 0 18px 18px 0;
-            background: linear-gradient(135deg, #0284C7, #0EA5E9); color: #FFFFFF;
-            cursor: pointer; font-weight: 800; transition: 0.3s; letter-spacing: 1px;
+            width: 58px;
+            height: 46px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #F7E7AF 0%, #DFBA5D 55%, #C49B3B 100%);
+            color: #062119;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(229, 199, 107, 0.3);
+            transition: all 0.25s ease;
+            flex-shrink: 0;
         }
-        .search-btn:hover { background: linear-gradient(135deg, #0369A1, #0284C7); box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); }
+        .search-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(243, 229, 171, 0.45);
+        }
 
+        /* 자동완성 드롭다운 */
         .autocomplete-list {
-            position: absolute; top: calc(100% + 10px); left: 0; right: 0;
-            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px);
-            border: 1px solid #38BDF8; border-radius: 16px; z-index: 1000;
-            max-height: 280px; overflow-y: auto; display: none;
-            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.15);
+            position: absolute;
+            top: calc(100% + 14px); left: -8px; right: -64px;
+            background: rgba(5, 31, 24, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(229, 199, 107, 0.45);
+            border-radius: 14px;
+            z-index: 1000;
+            max-height: 270px;
+            overflow-y: auto;
+            display: none;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
         }
-        .autocomplete-item { padding: 15px 30px; cursor: pointer; color: #1E293B; display: flex; align-items: center; gap: 12px; font-size: 1.05rem; border-bottom: 1px solid #F1F5F9; transition: 0.2s; }
-        .autocomplete-item:hover { background: #F0F9FF; color: #0284C7; }
+        .autocomplete-item {
+            padding: 13px 22px;
+            cursor: pointer;
+            color: #EDE4CC;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.96rem;
+            font-weight: 300;
+            border-bottom: 1px solid rgba(229, 199, 107, 0.1);
+            transition: 0.2s;
+        }
+        .autocomplete-item:last-child { border-bottom: none; }
+        .autocomplete-item:hover { background: rgba(229, 199, 107, 0.12); color: #FFF3C4; }
 
-        /* 🗺️ 라이트 홀로그램 세계지도 스테이지 */
+        /* 🌍 홀로그램 평면 세계지도 스테이지 (격자 없음) */
         .hologram-stage {
-            position: relative; width: 100%; max-width: 1140px; aspect-ratio: 16 / 8;
-            background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(10px);
-            border-radius: 28px; border: 1px solid rgba(14, 165, 233, 0.25);
-            box-shadow: 0 15px 40px rgba(2, 132, 199, 0.08), inset 0 0 30px rgba(14, 165, 233, 0.1);
-            overflow: hidden; display: flex; justify-content: center; align-items: center;
+            position: relative;
+            width: 100%;
+            max-width: 1180px;
+            aspect-ratio: 16 / 7.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: visible;
+            padding-bottom: 42px;
         }
 
-        .hologram-stage::before {
-            content: ""; position: absolute; inset: 0;
-            background-image: 
-                linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px), 
-                linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
-            background-size: 40px 40px; pointer-events: none;
+        /* 투사되는 3D 원근 홀로그램 평면 */
+        .map-plane {
+            position: relative;
+            width: 96%;
+            height: 92%;
+            transform: perspective(1150px) rotateX(18deg);
+            transform-origin: center 62%;
+            border: 1px solid rgba(229, 199, 107, 0.26);
+            border-radius: 10px;
+            background: radial-gradient(ellipse at 50% 88%, rgba(229, 199, 107, 0.13) 0%, rgba(16, 85, 65, 0.18) 48%, rgba(4, 24, 18, 0.15) 100%);
+            box-shadow:
+                inset 0 0 55px rgba(229, 199, 107, 0.08),
+                0 25px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
+        /* 실제 비율 세계지도 — 1) 은은한 에메랄드·골드 광채 레이어 */
+        .world-map-glow {
+            position: absolute;
+            width: 94%;
+            height: 90%;
+            object-fit: contain;
+            filter: brightness(0) saturate(100%) invert(78%) sepia(36%) saturate(580%) hue-rotate(4deg) brightness(102%) contrast(92%) drop-shadow(0 0 12px rgba(229, 199, 107, 0.4));
+            opacity: 0.22;
+            pointer-events: none;
+        }
+
+        /* 실제 비율 세계지도 — 2) 정밀 홀로그램 도트 매트릭스 레이어 */
+        .world-map-dots {
+            position: absolute;
+            width: 94%;
+            height: 90%;
+            object-fit: contain;
+            filter: brightness(0) saturate(100%) invert(86%) sepia(38%) saturate(650%) hue-rotate(3deg) brightness(105%) contrast(98%) drop-shadow(0 0 6px rgba(245, 224, 150, 0.65));
+            -webkit-mask-image: radial-gradient(circle, #000 1.35px, transparent 1.65px);
+            -webkit-mask-size: 4.6px 4.6px;
+            mask-image: radial-gradient(circle, #000 1.35px, transparent 1.65px);
+            mask-size: 4.6px 4.6px;
+            opacity: 0.92;
+            animation: holoBreath 5s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes holoBreath {
+            0% { opacity: 0.84; }
+            100% { opacity: 0.98; }
+        }
+
+        /* 대륙 간 골드 점선 네트워크 & 허브 광점 */
+        .network-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .network-arc {
+            fill: none;
+            stroke: rgba(243, 229, 171, 0.55);
+            stroke-width: 1.2;
+            stroke-dasharray: 4 7;
+            animation: dashFlow 26s linear infinite;
+        }
+        .hub-core {
+            fill: #FFF9DF;
+            filter: drop-shadow(0 0 8px #F3E5AB);
+            animation: hubPulse 2.2s ease-in-out infinite alternate;
+        }
+        .hub-ring {
+            fill: none;
+            stroke: rgba(243, 229, 171, 0.55);
+            stroke-width: 1;
+        }
+        @keyframes dashFlow { to { stroke-dashoffset: -220; } }
+        @keyframes hubPulse { 0% { opacity: 0.65; } 100% { opacity: 1; } }
+
+        /* 하단 골드 프로젝터 광선 & 하드웨어 베이스 */
         .volumetric-beam {
-            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-            width: 85%; height: 75%;
-            background: linear-gradient(to top, rgba(14, 165, 233, 0.15) 0%, rgba(56, 189, 248, 0.03) 60%, transparent 100%);
-            clip-path: polygon(20% 100%, 80% 100%, 100% 0%, 0% 0%);
-            pointer-events: none; z-index: 1;
-            animation: beamPulse 4s infinite alternate ease-in-out;
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58%;
+            height: 46%;
+            background: radial-gradient(ellipse at 50% 100%, rgba(245, 224, 146, 0.52) 0%, rgba(212, 175, 55, 0.16) 42%, transparent 76%);
+            clip-path: polygon(34% 100%, 66% 100%, 100% 0%, 0% 0%);
+            pointer-events: none;
+            z-index: 4;
+            mix-blend-mode: screen;
+            animation: beamGlow 4s ease-in-out infinite alternate;
         }
+        @keyframes beamGlow { 0% { opacity: 0.72; } 100% { opacity: 1; } }
+
         .projector-base {
-            position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
-            width: 250px; height: 10px; 
-            background: linear-gradient(90deg, #E2E8F0, #FFFFFF, #E2E8F0);
-            border-radius: 10px; border: 1px solid #BAE6FD;
-            box-shadow: 0 -5px 25px rgba(14, 165, 233, 0.3), 0 5px 15px rgba(15, 23, 42, 0.05); z-index: 3;
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 230px;
+            height: 16px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, #35423E 0%, #151D1B 55%, #080C0B 100%);
+            border: 1px solid rgba(229, 199, 107, 0.35);
+            box-shadow:
+                0 -8px 34px rgba(243, 223, 148, 0.55),
+                0 10px 24px rgba(0, 0, 0, 0.65);
+            z-index: 6;
         }
-        @keyframes beamPulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+        .projector-base::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 22%;
+            width: 56%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFF6CC, transparent);
+            box-shadow: 0 0 12px #F3DF99;
+        }
 
-        /* 🚨 수정 완료: 지도를 꽉 차게 100%로 설정하고 스케일(Scale)을 1.15배 키웠습니다 */
-        .world-map-svg {
-            width: 100%; height: 100%; z-index: 2; object-fit: contain;
-            filter: invert(55%) sepia(100%) saturate(400%) hue-rotate(165deg) brightness(1.05) drop-shadow(0 0 10px rgba(14, 165, 233, 0.3));
-            animation: floatMap 6s ease-in-out infinite; opacity: 0.85;
+        /* 📍 대륙별 오픈 법률 미디어 핀 클러스터 */
+        .region-cluster {
+            position: absolute;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
         }
-        
-        /* 스케일을 키워 박스 양옆의 여백을 꽉 채웁니다 */
-        @keyframes floatMap { 
-            0%, 100% { transform: translateY(0px) scale(1.15); } 
-            50% { transform: translateY(-8px) scale(1.16); } 
-        }
-
-        /* 📍 사이버네틱 핀(Pin) 클러스터 */
-        .region-cluster { position: absolute; z-index: 20; display: flex; flex-direction: column; gap: 8px; }
         .region-label {
-            font-size: 0.75rem; font-weight: 800; color: #0284C7;
-            background: rgba(255, 255, 255, 0.9); padding: 4px 12px;
-            border-radius: 20px; border: 1px solid rgba(14, 165, 233, 0.4);
-            width: fit-content; letter-spacing: 1px; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.1); margin-bottom: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #EFE1B3;
+            background: rgba(4, 28, 21, 0.82);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(229, 199, 107, 0.42);
+            width: fit-content;
+            letter-spacing: 0.12em;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            margin-bottom: 2px;
         }
 
-        /* 🚨 수정 완료: 커진 지도 비율(1.15배)에 맞춰 핀 위치 정밀 재조정 */
-        .cluster-na { top: 18%; left: 14%; }
-        .cluster-eu { top: 16%; left: 47.5%; }
-        .cluster-kr { top: 34%; right: 10%; }
+        /* 데스크톱 3분할 겹침 방지 좌표 */
+        .cluster-na { top: 14%; left: 6%; }
+        .cluster-eu { top: 10%; left: 50%; transform: translateX(-50%); }
+        .cluster-kr { top: 24%; right: 6%; }
 
+        /* 3번 시안 스타일: 반투명 에메랄드 글래스 + 얇은 골드 헤어라인 카드 */
         .media-pin {
-            display: flex; align-items: center; gap: 8px;
-            background: #FFFFFF; padding: 9px 15px; border-radius: 14px;
-            border: 1.5px solid #38BDF8; color: #0F172A; text-decoration: none;
-            font-size: 0.88rem; font-weight: 800;
-            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.15);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(8, 43, 34, 0.72);
+            backdrop-filter: blur(12px);
+            padding: 10px 18px;
+            border-radius: 13px;
+            border: 1px solid rgba(229, 199, 107, 0.42);
+            color: #F7F1DF;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 245, 205, 0.12);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            white-space: nowrap;
+            z-index: 1;
         }
         .media-pin:hover {
-            transform: translateY(-4px) scale(1.05); background: #0284C7;
-            color: #FFFFFF; border-color: #0369A1; box-shadow: 0 10px 30px rgba(14, 165, 233, 0.35);
+            z-index: 100;
+            transform: translateY(-3px) scale(1.03);
+            background: rgba(14, 62, 49, 0.92);
+            border-color: #F5E6B3;
+            color: #FFFBE8;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(229, 199, 107, 0.28);
         }
-        .pin-emoji { font-size: 1.1rem; }
-        .pin-dot {
-            width: 8px; height: 8px; background: #0EA5E9; border-radius: 50%;
-            box-shadow: 0 0 8px #0EA5E9; animation: pulseDot 1.5s infinite alternate;
+        .pin-emoji { font-size: 1.05rem; line-height: 1; }
+        .pin-arrow {
+            margin-left: auto;
+            color: #E5C76B;
+            font-size: 0.85rem;
+            opacity: 0.85;
+            transition: transform 0.2s;
         }
+        .media-pin:hover .pin-arrow { transform: translate(2px, -2px); opacity: 1; }
 
+        /* 호버 툴팁 (상단 카드에 가려지지 않도록 최상위 z-index) */
         .media-pin::after {
-            content: attr(data-tooltip); position: absolute; bottom: calc(100% + 8px); left: 50%;
-            transform: translateX(-50%) translateY(5px); background: #0F172A; color: #F8FAFC;
-            padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 500;
-            opacity: 0; pointer-events: none; transition: 0.2s; white-space: nowrap; border: 1px solid #38BDF8;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 9px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: rgba(3, 20, 15, 0.96);
+            color: #F6ECCE;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.2s;
+            white-space: nowrap;
+            border: 1px solid rgba(229, 199, 107, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            z-index: 200;
         }
         .media-pin:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        @keyframes pulseDot { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.3); opacity: 1; } }
+        .map-guide {
+            margin-top: 14px;
+            font-size: 0.84rem;
+            font-weight: 300;
+            color: rgba(235, 222, 186, 0.72);
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+        .map-guide strong { color: #F2DB94; font-weight: 500; }
 
-        .map-guide { margin-top: 16px; font-size: 0.88rem; color: #475569; display: flex; align-items: center; gap: 8px; font-weight: 500; }
-        .map-guide strong { color: #0284C7; }
-
+        /* 📱 태블릿·모바일 반응형 */
         @media (max-width: 960px) {
-            .hologram-stage { aspect-ratio: auto; min-height: 520px; flex-direction: column; padding: 20px; gap: 15px; }
-            .world-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; }
-            .region-cluster { position: relative; top: auto !important; left: auto !important; right: auto !important; width: 100%; max-width: 320px; align-items: center; }
+            .hologram-stage {
+                aspect-ratio: auto;
+                min-height: 540px;
+                flex-direction: column;
+                gap: 18px;
+                padding: 20px 0 46px;
+            }
+            .map-plane {
+                position: absolute;
+                inset: 0 0 32px 0;
+                width: 100%;
+                height: auto;
+                transform: none;
+                opacity: 0.45;
+            }
+            .region-cluster {
+                position: relative;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                transform: none !important;
+                width: 100%;
+                max-width: 310px;
+                align-items: stretch;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- 🎬 인트로 화면 (세션당 최초 1회) -->
     <div id="intro-screen">
         <div class="motion-ring"></div>
         <div class="intro-text-container">
@@ -213,38 +487,57 @@
         </div>
     </div>
 
+    <!-- 🖥️ 메인 대시보드 -->
     <main class="dashboard-wrapper">
         <div class="brand-header">
             <h1>DONNA</h1>
             <div class="brand-subtitle">Open Legal Search Tool · <span>For Students</span></div>
         </div>
 
+        <!-- 중앙 검색창 (돋보기 이모지 버튼) -->
         <div class="search-container">
             <div class="input-wrapper">
-                <input type="text" id="searchInput" class="search-box" placeholder="법령, 판례, 글로벌 규제 동향 통합 리서치 (예: AI Act, ESG, 중대재해)" autocomplete="off" onkeypress="if(event.key === 'Enter') performMainSearch()">
+                <input type="text" id="searchInput" class="search-box" placeholder="법령, 판례, 글로벌 규제 동향 통합 리서치..." autocomplete="off" onkeypress="if(event.key === 'Enter') performMainSearch()">
                 <div id="autocompleteList" class="autocomplete-list"></div>
             </div>
-            <button class="search-btn" onclick="performMainSearch()">리서치</button>
+            <button class="search-btn" onclick="performMainSearch()" aria-label="검색">🔍</button>
         </div>
 
+        <!-- 🌍 에메랄드 & 골드 홀로그램 세계지도 스테이지 -->
         <div class="hologram-stage">
+            <div class="map-plane">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" class="world-map-glow" alt="">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" class="world-map-dots" alt="Holographic World Map">
+
+                <!-- 대륙 간 데이터 연결선 & 거점 노드 -->
+                <svg class="network-svg" viewBox="0 0 1000 500" preserveAspectRatio="none">
+                    <path class="network-arc" d="M 225 190 Q 355 110 490 155" />
+                    <path class="network-arc" d="M 490 155 Q 660 95 815 195" />
+                    <path class="network-arc" d="M 225 190 Q 520 315 815 195" />
+
+                    <circle cx="225" cy="190" r="3.5" class="hub-core" />
+                    <circle cx="225" cy="190" r="10" class="hub-ring" />
+                    <circle cx="490" cy="155" r="3.5" class="hub-core" />
+                    <circle cx="490" cy="155" r="10" class="hub-ring" />
+                    <circle cx="815" cy="195" r="3.5" class="hub-core" />
+                    <circle cx="815" cy="195" r="10" class="hub-ring" />
+                </svg>
+            </div>
+
             <div class="volumetric-beam"></div>
             <div class="projector-base"></div>
-
-            <!-- 실사 세계지도 출력부 -->
-            <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" class="world-map-svg" alt="Holographic World Map">
 
             <!-- 🇺🇸 북미 핀 클러스터 -->
             <div class="region-cluster cluster-na">
                 <div class="region-label">📍 NORTH AMERICA</div>
                 <a href="https://www.natlawreview.com/" target="_blank" class="media-pin" data-tooltip="미국 최대 무료 법률·규제 분석 아티클 허브">
-                    <span class="pin-dot"></span><span class="pin-emoji">🏛️</span><span>National Law Review ↗</span>
+                    <span class="pin-emoji">🏛️</span><span>National Law Review</span><span class="pin-arrow">↗</span>
                 </a>
                 <a href="https://www.jurist.org/" target="_blank" class="media-pin" data-tooltip="피츠버그 로스쿨 기반 글로벌 법학도·학자 오픈 뉴스">
-                    <span class="pin-dot"></span><span class="pin-emoji">🎓</span><span>JURIST Legal News ↗</span>
+                    <span class="pin-emoji">🎓</span><span>JURIST Legal News</span><span class="pin-arrow">↗</span>
                 </a>
                 <a href="https://www.courthousenews.com/" target="_blank" class="media-pin" data-tooltip="미국 연방·주 법원 최신 소송 및 판결 무료 속보">
-                    <span class="pin-dot"></span><span class="pin-emoji">⚖️</span><span>Courthouse News ↗</span>
+                    <span class="pin-emoji">⚖️</span><span>Courthouse News</span><span class="pin-arrow">↗</span>
                 </a>
             </div>
 
@@ -252,10 +545,10 @@
             <div class="region-cluster cluster-eu">
                 <div class="region-label">📍 EUROPE & UK</div>
                 <a href="https://www.lawgazette.co.uk/" target="_blank" class="media-pin" data-tooltip="영국 변호사회(Law Society) 공식 무료 법률 저널">
-                    <span class="pin-dot"></span><span class="pin-emoji">🇬🇧</span><span>Law Society Gazette ↗</span>
+                    <span class="pin-emoji">🇬🇧</span><span>Law Society Gazette</span><span class="pin-arrow">↗</span>
                 </a>
                 <a href="https://europeanlawblog.eu/" target="_blank" class="media-pin" data-tooltip="EU AI Act·GDPR 등 유럽연합 법령·판례 오픈 블로그">
-                    <span class="pin-dot"></span><span class="pin-emoji">🇪🇺</span><span>European Law Blog ↗</span>
+                    <span class="pin-emoji">🇪🇺</span><span>European Law Blog</span><span class="pin-arrow">↗</span>
                 </a>
             </div>
 
@@ -263,19 +556,19 @@
             <div class="region-cluster cluster-kr">
                 <div class="region-label">📍 ASIA (KOREA)</div>
                 <a href="https://www.lawtimes.co.kr/" target="_blank" class="media-pin" data-tooltip="대한민국 대표 법조 정론지 법률신문">
-                    <span class="pin-dot"></span><span class="pin-emoji">📰</span><span>법률신문 (Lawtimes) ↗</span>
+                    <span class="pin-emoji">📰</span><span>법률신문 (Lawtimes)</span><span class="pin-arrow">↗</span>
                 </a>
                 <a href="https://www.legaltimes.co.kr/" target="_blank" class="media-pin" data-tooltip="기업법무 및 국내외 로펌 동향 전문 리걸타임즈">
-                    <span class="pin-dot"></span><span class="pin-emoji">⚖️</span><span>리걸타임즈 (Legal Times) ↗</span>
+                    <span class="pin-emoji">⚖️</span><span>리걸타임즈 (Legal Times)</span><span class="pin-arrow">↗</span>
                 </a>
                 <a href="https://www.korea.kr/" target="_blank" class="media-pin" data-tooltip="대한민국 각 정부부처 공식 보도자료 및 정책브리핑">
-                    <span class="pin-dot"></span><span class="pin-emoji">🏛️</span><span>정부 공식 정책브리핑 ↗</span>
+                    <span class="pin-emoji">🏛️</span><span>정부 공식 정책브리핑</span><span class="pin-arrow">↗</span>
                 </a>
             </div>
         </div>
 
         <div class="map-guide">
-            💡 세계지도 위의 <strong>대륙별 미디어 핀(Pin)</strong>을 클릭하면 유료 구독 없이 전문 열람이 가능한 오픈 채널로 이동합니다.
+            세계지도 위의 <strong>대륙별 오픈 미디어 핀</strong>을 클릭하면 유료 구독 없이 전문 열람이 가능한 공식 채널로 이동합니다.
         </div>
     </main>
 
@@ -286,7 +579,7 @@
                 setTimeout(() => {
                     introScreen.style.display = 'none';
                     sessionStorage.setItem('donnaIntroPlayed', 'true');
-                }, 5200);
+                }, 5000);
             } else {
                 introScreen.style.display = 'none';
             }
@@ -308,7 +601,7 @@
                         const d = document.createElement('div');
                         d.className = 'autocomplete-item';
                         const regex = new RegExp("(" + val + ")", "gi");
-                        const highlightedText = k.replace(regex, "<strong style='color:#0284C7;'>$1</strong>");
+                        const highlightedText = k.replace(regex, "<strong style='color:#F3DF99; font-weight:500;'>$1</strong>");
                         d.innerHTML = `<span style="opacity:0.7;">🔍</span> <span>${highlightedText}</span>`;
                         d.onclick = () => {
                             inputElement.value = k;

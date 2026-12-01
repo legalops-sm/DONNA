@@ -4,180 +4,194 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>리서치 결과 - DONNA</title>
-    
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script src="donna_db.js"></script>
-    
+
     <style>
-        /* 🌤️ 메인 화면과 통일된 클린 에어로 라이트 테마 */
         * { box-sizing: border-box; }
         body {
-            background: linear-gradient(180deg, #F4F8FB 0%, #E2EEF9 100%);
-            color: #0F172A;
-            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #0A3A2D 0%, #042119 52%, #02110D 100%);
+            color: #F3EAD3;
+            font-family: 'Noto Sans KR', 'Montserrat', 'Pretendard', sans-serif;
             margin: 0;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
             padding: 20px;
-            gap: 20px;
+            gap: 22px;
         }
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #93C5FD; border-radius: 10px; }
-        
+        ::-webkit-scrollbar-thumb { background: rgba(229, 199, 107, 0.35); border-radius: 10px; }
+
         /* 플로팅 헤더 */
         header {
-            padding: 18px 30px;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(14, 165, 233, 0.2);
-            border-radius: 24px;
+            padding: 16px 28px;
+            background: rgba(5, 33, 25, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 199, 107, 0.35);
+            border-radius: 20px;
             display: flex;
             align-items: center;
-            gap: 35px;
+            gap: 32px;
             position: sticky;
             top: 15px;
             z-index: 1000;
-            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
-            max-width: 1400px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+            max-width: 1360px;
             width: 100%;
             margin: 0 auto;
         }
         .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 200;
             color: transparent;
-            background: linear-gradient(135deg, #0F172A, #0284C7);
+            background: linear-gradient(180deg, #FFF9E2 0%, #E8CA72 65%, #C49E42 100%);
             -webkit-background-clip: text;
-            font-size: 1.8rem;
-            font-weight: 900;
+            font-size: 1.9rem;
             text-decoration: none;
-            letter-spacing: 4px;
+            letter-spacing: 0.24em;
         }
-        
+
         .search-wrapper {
-            flex: 1; max-width: 700px; display: flex; position: relative;
-            background: #F8FAFC; border-radius: 16px;
-            border: 1.5px solid rgba(14, 165, 233, 0.35); transition: 0.3s;
+            flex: 1; max-width: 680px; display: flex; align-items: center; position: relative;
+            background: rgba(3, 22, 17, 0.72); border-radius: 14px; padding: 5px 5px 5px 8px;
+            border: 1px solid rgba(229, 199, 107, 0.4); transition: 0.3s;
         }
         .search-wrapper:focus-within {
-            background: #FFFFFF; border-color: #0284C7;
-            box-shadow: 0 0 20px rgba(2, 132, 199, 0.15);
+            border-color: #F3E5AB;
+            box-shadow: 0 0 22px rgba(229, 199, 107, 0.2);
         }
         .search-wrapper input {
-            flex: 1; padding: 14px 22px; font-size: 1.05rem; border: none;
-            background: transparent; color: #0F172A; outline: none; letter-spacing: 0.5px;
+            flex: 1; padding: 11px 16px; font-size: 1rem; font-weight: 300; border: none;
+            background: transparent; color: #FDF8E7; outline: none;
         }
         .search-wrapper button {
-            padding: 0 32px; border: none; border-radius: 0 14px 14px 0;
-            background: linear-gradient(135deg, #0284C7, #0EA5E9);
-            color: #FFFFFF; font-size: 1rem; font-weight: 800; cursor: pointer; transition: 0.3s;
+            width: 50px; height: 42px; border: none; border-radius: 10px;
+            background: linear-gradient(135deg, #F7E7AF 0%, #DFBA5D 55%, #C49B3B 100%);
+            color: #062119; font-size: 1.15rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: 0.25s;
         }
-        .search-wrapper button:hover { background: #0369A1; }
-        
+        .search-wrapper button:hover { filter: brightness(1.08); }
+
         .autocomplete-list {
-            position: absolute; top: calc(100% + 8px); left: 0; width: 100%;
-            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(15px);
-            border: 1px solid #38BDF8; border-radius: 16px; z-index: 1001;
-            max-height: 280px; overflow-y: auto; display: none;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+            position: absolute; top: calc(100% + 10px); left: 0; width: 100%;
+            background: rgba(5, 31, 24, 0.96); backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 199, 107, 0.45); border-radius: 14px; z-index: 1001;
+            max-height: 270px; overflow-y: auto; display: none;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
         }
         .autocomplete-item {
-            padding: 14px 22px; cursor: pointer; color: #1E293B; font-size: 1rem;
-            border-bottom: 1px solid #F1F5F9; display: flex; align-items: center; gap: 10px;
+            padding: 13px 20px; cursor: pointer; color: #EDE4CC; font-size: 0.95rem; font-weight: 300;
+            border-bottom: 1px solid rgba(229, 199, 107, 0.1); display: flex; align-items: center; gap: 10px;
         }
-        .autocomplete-item:hover { background: #F0F9FF; color: #0284C7; }
+        .autocomplete-item:hover { background: rgba(229, 199, 107, 0.12); color: #FFF3C4; }
 
         /* 메인 컨테이너 */
-        .main-container { display: flex; flex: 1; gap: 25px; max-width: 1400px; margin: 0 auto; width: 100%; }
-        
+        .main-container { display: flex; flex: 1; gap: 24px; max-width: 1360px; margin: 0 auto; width: 100%; }
+
         /* 좌측 필터 사이드바 */
         .sidebar {
-            width: 270px;
-            background: rgba(255, 255, 255, 0.85);
+            width: 265px;
+            background: rgba(7, 39, 30, 0.72);
             backdrop-filter: blur(12px);
-            padding: 30px 24px;
-            border-radius: 24px;
-            border: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 28px 22px;
+            border-radius: 20px;
+            border: 1px solid rgba(229, 199, 107, 0.3);
             height: fit-content;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
             position: sticky;
-            top: 110px;
+            top: 108px;
         }
         .filter-title {
-            font-size: 1.1rem; font-weight: 800; color: #0284C7;
-            margin-bottom: 20px; border-bottom: 1px solid #E2E8F0;
-            padding-bottom: 12px; letter-spacing: 0.5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem; font-weight: 400; color: #F2DB94;
+            margin-bottom: 18px; border-bottom: 1px solid rgba(229, 199, 107, 0.22);
+            padding-bottom: 12px; letter-spacing: 0.14em; text-transform: uppercase;
         }
         .filter-item {
-            display: flex; align-items: center; gap: 10px; margin-bottom: 15px;
-            color: #334155; font-size: 1rem; font-weight: 500; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+            color: #E7DEC6; font-size: 0.95rem; font-weight: 300; cursor: pointer; transition: 0.2s;
         }
-        .filter-item:hover { color: #0284C7; transform: translateX(4px); }
-        
+        .filter-item input { accent-color: #E5C76B; }
+        .filter-item:hover { color: #FFF4CC; transform: translateX(4px); }
+
         /* 우측 결과 영역 */
-        .results-area { flex: 1; display: flex; flex-direction: column; gap: 20px; padding-bottom: 40px; }
-        
+        .results-area { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
+
         /* 대한민국 API 전용 카드 */
         .api-viewer {
-            background: #FFFFFF;
-            border: 1.5px solid #38BDF8;
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: 0 12px 30px rgba(2, 132, 199, 0.08);
+            background: rgba(8, 44, 34, 0.78);
+            border: 1px solid rgba(229, 199, 107, 0.48);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
             position: relative;
             overflow: hidden;
         }
         .api-viewer::before {
-            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
-            background: linear-gradient(90deg, #0284C7, #38BDF8);
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #F3DF99, transparent);
         }
         .api-header {
-            border-bottom: 1px solid #E2E8F0; padding-bottom: 15px; margin-bottom: 18px;
+            border-bottom: 1px solid rgba(229, 199, 107, 0.2); padding-bottom: 14px; margin-bottom: 18px;
             display: flex; justify-content: space-between; align-items: center;
         }
-        .api-title { font-size: 1.25rem; font-weight: 800; color: #0369A1; display: flex; align-items: center; gap: 10px; }
+        .api-title { font-size: 1.18rem; font-weight: 500; color: #F5E6B3; display: flex; align-items: center; gap: 10px; }
         .api-content {
-            background: #F8FAFC; padding: 22px; border-radius: 16px;
-            border: 1px solid #E2E8F0; max-height: 380px; overflow-y: auto;
+            background: rgba(3, 21, 16, 0.65); padding: 20px; border-radius: 14px;
+            border: 1px solid rgba(229, 199, 107, 0.18); max-height: 380px; overflow-y: auto;
         }
-        .law-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #E2E8F0; }
+        .law-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(229, 199, 107, 0.12); }
         .law-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .law-title { font-size: 1.1rem; font-weight: 700; color: #0F172A; margin-bottom: 8px; display: block; text-decoration: none; }
-        .law-title:hover { color: #0284C7; text-decoration: underline; }
-        .law-dept { font-size: 0.85rem; color: #475569; background: #E0F2FE; padding: 5px 10px; border-radius: 6px; font-weight: 600; }
-        
+        .law-title { font-size: 1.05rem; font-weight: 500; color: #FFF8E1; margin-bottom: 8px; display: block; text-decoration: none; }
+        .law-title:hover { color: #F3DF99; text-decoration: underline; }
+        .law-dept { font-size: 0.82rem; color: #E8D59E; background: rgba(229, 199, 107, 0.14); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(229, 199, 107, 0.25); }
+
         /* 일반 리서치 결과 카드 */
         .result-card {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 30px;
-            border-radius: 24px;
-            border: 1px solid rgba(14, 165, 233, 0.18);
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.04);
+            background: rgba(7, 39, 30, 0.72);
+            backdrop-filter: blur(10px);
+            padding: 26px 28px;
+            border-radius: 20px;
+            border: 1px solid rgba(229, 199, 107, 0.28);
+            transition: all 0.28s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
         }
         .result-card:hover {
-            transform: translateY(-4px);
-            border-color: #38BDF8;
-            box-shadow: 0 15px 35px rgba(2, 132, 199, 0.12);
+            transform: translateY(-3px);
+            border-color: rgba(243, 229, 171, 0.65);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 18px rgba(229, 199, 107, 0.12);
         }
-        .result-title { font-size: 1.25rem; font-weight: 800; color: #0F172A; margin-bottom: 14px; }
+        .result-title { font-size: 1.18rem; font-weight: 500; color: #FFF9E6; margin-bottom: 12px; }
         .badge {
-            padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
-            margin-right: 10px; color: #0369A1; background: #E0F2FE; border: 1px solid #BAE6FD;
+            padding: 4px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 500;
+            margin-right: 10px; color: #F3DF99; background: rgba(229, 199, 107, 0.12);
+            border: 1px solid rgba(229, 199, 107, 0.35);
         }
-        .result-desc { font-size: 1rem; color: #475569; line-height: 1.6; margin: 16px 0 20px 0; }
-        
+        .result-desc { font-size: 0.96rem; font-weight: 300; color: #D8CFBA; line-height: 1.65; margin: 14px 0 20px 0; }
+
         .link-btn {
-            display: inline-block; padding: 11px 24px;
-            background: #F0F9FF; border: 1.5px solid #0284C7; color: #0284C7;
-            text-decoration: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; transition: 0.25s;
+            display: inline-block; padding: 10px 22px;
+            background: rgba(229, 199, 107, 0.1); border: 1px solid rgba(229, 199, 107, 0.55); color: #F5E6B3;
+            text-decoration: none; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: 0.25s;
         }
-        .link-btn:hover { background: #0284C7; color: #FFFFFF; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25); }
+        .link-btn:hover { background: linear-gradient(135deg, #F7E7AF, #D4AF37); color: #052018; font-weight: 600; }
+
         .fallback-btn {
-            display: inline-block; padding: 12px 28px;
-            background: linear-gradient(135deg, #0284C7, #0EA5E9); color: #FFFFFF;
-            text-decoration: none; border-radius: 12px; font-weight: 700; transition: 0.3s; margin-top: 12px;
+            display: inline-block; padding: 11px 24px;
+            background: linear-gradient(135deg, #F7E7AF 0%, #D4AF37 100%); color: #052018;
+            text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.92rem; transition: 0.25s; margin-top: 12px;
         }
-        .fallback-btn:hover { background: #0369A1; transform: translateY(-2px); }
+        .fallback-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+        @media (max-width: 860px) {
+            .main-container { flex-direction: column; }
+            .sidebar { width: 100%; position: relative; top: 0; }
+        }
     </style>
 </head>
 <body>
@@ -186,7 +200,7 @@
         <a href="index.html" class="logo">DONNA</a>
         <div class="search-wrapper">
             <input type="text" id="resultSearchInput" autocomplete="off" onkeypress="if(event.key === 'Enter') performSearch()">
-            <button onclick="performSearch()">리서치</button>
+            <button onclick="performSearch()" aria-label="검색">🔍</button>
             <div id="autocompleteList" class="autocomplete-list"></div>
         </div>
     </header>
@@ -207,7 +221,7 @@
             <div id="krApiSection" class="api-viewer" style="display: none;">
                 <div class="api-header">
                     <div class="api-title">🇰🇷 대한민국 국가법령 다이렉트 브리핑</div>
-                    <span style="font-size: 0.85rem; color: #64748B;">Source: 법제처 OpenAPI</span>
+                    <span style="font-size: 0.82rem; color: rgba(235, 222, 186, 0.65);">Source: 법제처 OpenAPI</span>
                 </div>
                 <div id="krApiContent" class="api-content"></div>
             </div>
@@ -216,9 +230,9 @@
     </div>
 
     <script>
-        // 🚨 중요: 법제처 오픈 API 아이디 입력
-        const MOLEG_API_KEY = "ohsm1023@gmail.com"; 
-        
+        // 🚨 법제처 오픈 API 아이디를 여기에 입력하세요
+        const MOLEG_API_KEY = "ohsm1023@gmail.com";
+
         let allResults = [];
         let currentQuery = "";
 
@@ -228,9 +242,9 @@
         if (typeof legalKeywords !== 'undefined') {
             searchInput.addEventListener('input', function() {
                 const val = this.value.toLowerCase();
-                autocompleteList.innerHTML = ''; 
+                autocompleteList.innerHTML = '';
                 if (!val) { autocompleteList.style.display = 'none'; return; }
-                
+
                 const filtered = legalKeywords.filter(k => k.toLowerCase().includes(val));
                 if (filtered.length > 0) {
                     autocompleteList.style.display = 'block';
@@ -238,9 +252,9 @@
                         const d = document.createElement('div');
                         d.className = 'autocomplete-item';
                         const regex = new RegExp("(" + val + ")", "gi");
-                        const highlightedText = k.replace(regex, "<strong style='color:#0284C7;'>$1</strong>");
+                        const highlightedText = k.replace(regex, "<strong style='color:#F3DF99; font-weight:500;'>$1</strong>");
                         d.innerHTML = `<span style="opacity:0.7;">🔍</span> <span>${highlightedText}</span>`;
-                        d.onclick = () => { 
+                        d.onclick = () => {
                             searchInput.value = k; autocompleteList.style.display = 'none'; performSearch();
                         };
                         autocompleteList.appendChild(d);
@@ -249,8 +263,8 @@
             });
         }
 
-        document.addEventListener('click', (e) => { 
-            if (e.target !== searchInput) autocompleteList.style.display = 'none'; 
+        document.addEventListener('click', (e) => {
+            if (e.target !== searchInput) autocompleteList.style.display = 'none';
         });
 
         window.onload = function() {
@@ -283,28 +297,28 @@
             const activeCountries = Array.from(document.querySelectorAll('.country-filter:checked')).map(cb => cb.value);
             const apiSection = document.getElementById('krApiSection');
             const apiContent = document.getElementById('krApiContent');
-            
+
             if (activeCountries.includes("KR")) {
                 apiSection.style.display = "block";
                 const fallbackLink = `https://www.law.go.kr/lsSc.do?section=&menuId=1&subMenuId=15&tabMenuId=81&query=${encodeURIComponent(currentQuery)}`;
                 const showFallbackUI = () => {
-                    apiContent.innerHTML = `<div style="padding:15px; text-align:center;"><div style="color:#0284C7; font-size:1.15rem; margin-bottom:10px; font-weight:800;">🛡️ 정부 방화벽 우회: 공식 데이터망 연결 완료</div><div style="color:#475569; font-size:0.95rem; margin-bottom:18px; line-height:1.6;">법제처 오픈 API 서버가 외부망 접근을 제한할 경우 가장 안정적인 직통 경로로 즉시 연결합니다.</div><a href="${fallbackLink}" target="_blank" class="fallback-btn">국가법령정보센터 원문 열람 ↗</a></div>`;
+                    apiContent.innerHTML = `<div style="padding:15px; text-align:center;"><div style="color:#F3DF99; font-size:1.1rem; margin-bottom:10px; font-weight:500;">🛡️ 정부 방화벽 우회: 공식 데이터망 연결 완료</div><div style="color:#D8CFBA; font-size:0.92rem; margin-bottom:16px; line-height:1.6;">법제처 오픈 API 서버가 외부망 접근을 제한할 경우 가장 안정적인 직통 경로로 즉시 연결합니다.</div><a href="${fallbackLink}" target="_blank" class="fallback-btn">국가법령정보센터 원문 열람 ↗</a></div>`;
                 };
 
                 if (MOLEG_API_KEY === "여기에_아이디를_입력하세요") {
-                    apiContent.innerHTML = `<div style="text-align:center; padding:30px 20px;"><span style="font-size:1.8rem; display:block; margin-bottom:10px;">⚠️</span><span style="display:block; font-size:1.1rem; color:#0F172A; margin-bottom:6px; font-weight:bold;">인증키 입력 대기 중</span><span style="font-size:0.9rem; color:#64748B;">코드 내 MOLEG_API_KEY 변수에 법제처 로그인 ID를 입력하거나 아래 버튼으로 바로 이동하세요.</span><br><a href="${fallbackLink}" target="_blank" class="fallback-btn">국가법령정보센터 직통 열람 ↗</a></div>`;
+                    apiContent.innerHTML = `<div style="text-align:center; padding:26px 20px;"><span style="font-size:1.6rem; display:block; margin-bottom:10px;">⚠️</span><span style="display:block; font-size:1.05rem; color:#FFF8E1; margin-bottom:6px; font-weight:500;">인증키 입력 대기 중</span><span style="font-size:0.88rem; color:#C9BFA6;">코드 내 MOLEG_API_KEY 변수에 법제처 로그인 ID를 입력하거나 아래 버튼으로 바로 이동하세요.</span><br><a href="${fallbackLink}" target="_blank" class="fallback-btn">국가법령정보센터 직통 열람 ↗</a></div>`;
                 } else {
-                    apiContent.innerHTML = `<div style="text-align:center; padding:30px 20px;"><span style="font-size:1.8rem; display:block; margin-bottom:10px;">📡</span><span style="display:block; font-size:1.1rem; color:#0284C7; font-weight:bold;">법제처 공공데이터 서버와 실시간 통신 중...</span></div>`;
+                    apiContent.innerHTML = `<div style="text-align:center; padding:26px 20px;"><span style="font-size:1.6rem; display:block; margin-bottom:10px;">📡</span><span style="display:block; font-size:1.02rem; color:#F3DF99;">법제처 공공데이터 서버와 실시간 통신 중...</span></div>`;
                     const timestamp = new Date().getTime();
                     const apiUrl = `https://www.law.go.kr/DRF/lawSearch.do?OC=${MOLEG_API_KEY}&target=law&type=XML&query=${encodeURIComponent(currentQuery)}&_cb=${timestamp}`;
                     const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(apiUrl)}`;
-                    
+
                     fetch(proxyUrl)
                         .then(response => { if (!response.ok) throw new Error("방화벽 차단됨"); return response.text(); })
                         .then(str => {
                             const xmlDoc = new window.DOMParser().parseFromString(str, "text/xml");
                             if (xmlDoc.getElementsByTagName("parsererror").length > 0 || xmlDoc.querySelector("message, errMsg, Error") || xmlDoc.querySelectorAll("law").length === 0) throw new Error("유효한 데이터 없음");
-                            
+
                             const laws = xmlDoc.querySelectorAll("law");
                             let html = "";
                             for (let i = 0; i < Math.min(laws.length, 5); i++) {
@@ -328,7 +342,7 @@
                 card.className = 'result-card';
                 const nameMap = { "US":"미국 (US)", "EU":"유럽연합", "CN_JP":"중국 & 일본", "ICJ":"국제재판소", "UN":"국제기구", "ACADEMIC":"학술 논문" };
                 const badgeName = nameMap[result.country] || result.country;
-                card.innerHTML = `<div class="result-title">${result.title}</div><div style="margin-bottom:14px;"><span class="badge">${badgeName}</span><span style="color:#64748B; font-size:0.9rem; font-weight:600;">${result.type}</span></div><div class="result-desc">${result.desc}</div><a href="${result.link}" target="_blank" class="link-btn">원문 자료 보기 ↗</a>`;
+                card.innerHTML = `<div class="result-title">${result.title}</div><div style="margin-bottom:14px;"><span class="badge">${badgeName}</span><span style="color:rgba(235, 222, 186, 0.65); font-size:0.88rem; font-weight:300;">${result.type}</span></div><div class="result-desc">${result.desc}</div><a href="${result.link}" target="_blank" class="link-btn">원문 자료 보기 ↗</a>`;
                 otherResultsArea.appendChild(card);
             });
         }
